@@ -1,0 +1,3 @@
+[submodule "HanziLookupJS"]
+	path = HanziLookupJS
+	url = https://github.com/gugray/HanziLookupJS.git
