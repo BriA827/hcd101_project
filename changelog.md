@@ -1,3 +1,16 @@
+(12/7/26)
+
+Created the pop up section when clicking on an area in the image map.
+Pop up fills in information based on the item clicked.
+Removed the HanziLookupJS elements that were irrelevant to this project.
+
+Next Steps:
+Scan the character matches and show the accuracy in the pop up.
+Guidelines for tracing and stroke order.
+When learning a character, add to hanzi list.
+Implement practise mode.
+
+
 (12/3/26)
 
 Worked on the nav section.

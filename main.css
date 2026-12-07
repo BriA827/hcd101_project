@@ -118,6 +118,10 @@ hr{
     border: 2px solid var(--pale);
 }
 
+.popUp{
+    display: none;
+}
+
 /* computer */
 @media (min-width: 1200px){
 
@@ -153,12 +157,20 @@ hr{
         padding-top: .75%;
     }
 
-    #menuBtn:hover, #hanziBtn:hover{
+    h2:hover{
+        cursor: default;
+    }
+
+    #menuBtn:hover, #hanziBtn:hover, .mode:hover, area:hover, #popUpCloseBtn:hover{
         cursor: pointer;
     }
 
     #hanzi{
         display: none;
+    }
+
+    #modeLearn{
+        text-decoration: underline;
     }
 
     .mainSpeech{
@@ -170,5 +182,64 @@ hr{
         display: flex;
         width: max-content;
         /* width: 60vw; */
+    }
+
+    .popUp{
+        display: none;
+        flex-direction: column;
+        z-index: 20;
+        position: absolute;
+        padding: 1% 3%;
+        left: 35vw;
+        top: 40vh;
+        width: 30vw;
+        height: 40vh;
+        background-color: var(--blush);
+    }
+
+    .popUp > .top{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 2%;
+    }
+
+    #popUpCloseBtn{
+        font-size: 1.2rem;
+        color: var(--pale);
+        margin: 0;
+        text-align: right;
+    }
+    
+    .popUp>aside{
+        align-items: center;
+    }
+
+    aside>h1{
+        font-size: 7rem;
+        margin: 2.3rem 1rem;
+        padding-top: 10%;
+    }
+
+    aside>h3{
+        color: var(--pale);
+        text-transform: capitalize;
+        text-align: center;
+        font-size: 1.5rem;
+    }
+
+    .popUp>h3{
+        color: var(--pale);
+        margin: 0;
+    }
+
+    figure{
+        margin: 0;
+        width: min-content;
+    }
+
+    #accuracy{
+        width: min-content;
     }
 }
