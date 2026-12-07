@@ -1,5 +1,16 @@
 (12/7/26)
 
+Characters now appear in the learned section after tracing them correctly.
+
+Next Steps:
+Implement practice mode.
+Review that mode specific functions have conditionals to trigger.
+Fix popup from blocking item being learned, making it move responsively.
+Add borders/highlights to each area on the image map.
+Consider animations for navigation bar pushing image and title to the right of the page?
+
+(12/7/26)
+
 Created the pop up section when clicking on an area in the image map.
 Pop up fills in information based on the item clicked.
 Removed the HanziLookupJS elements that were irrelevant to this project.
@@ -8,8 +19,7 @@ Next Steps:
 Scan the character matches and show the accuracy in the pop up.
 Guidelines for tracing and stroke order.
 When learning a character, add to hanzi list.
-Implement practise mode.
-
+Implement practice mode.
 
 (12/3/26)
 
