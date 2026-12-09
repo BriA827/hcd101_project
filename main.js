@@ -1,5 +1,7 @@
 const menuBtn = document.querySelector("#menuBtn")
 const menu = document.querySelector("nav")
+const imageContainer = document.querySelector("#imageContainer")
+const mainContainer = document.querySelector("main")
 
 const hanziBtn = document.querySelector("#hanziBtn")
 const hanziList = document.querySelector("#hanziList")
@@ -9,8 +11,9 @@ const title = document.querySelector("#title")
 const modeLearn = document.querySelector("#modeLearn")
 const modePractice = document.querySelector("#modePractice")
 
+const outlineImage = document.querySelector("#outlineImage")
 const popUp = document.querySelector("#popUp")
-const popUpCloseBtn = document.querySelector("#popUpCloseBtn")
+// const popUpCloseBtn = document.querySelector("#popUpCloseBtn")
 const itemsList = document.querySelectorAll("area")
 const pinyin = document.querySelector("#pinyinText")
 const hanzi = document.querySelector("#hanziText")
@@ -19,6 +22,10 @@ const tracing = document.querySelector("#tracing")
 const accuracyText = document.querySelector("#accuracy")
 
 const cmdClear = document.querySelector(".cmdClear")
+
+const formContainer = document.querySelector("form")
+const inputBox = document.querySelector("#questionNum")
+const submit = document.querySelector("#submit")
 
 // takes the element to open, the button meant to open it, and if it is open
 function open(container, btn, isOpen){
@@ -31,8 +38,30 @@ function open(container, btn, isOpen){
     }
 }
 
+// repositions image container when nav bar is closed
+function moveImage(openBool){
+    if (!openBool){
+        mainContainer.style.alignItems = "start";
+        mainContainer.style.marginLeft = "3%"
+    }
+    else{
+        mainContainer.style.alignItems = "center";
+        mainContainer.style.marginLeft = "0"
+    }
+}
+
+// makes the pop up size larger when nav is closed
+function resizeDrawing(openBool){
+    if (!openBool){
+        popUp.style.width = "31vw";
+    }
+    else{
+        popUp.style.width = "17vw";
+    }
+}
+
 // navigation (hanzi and mode) menu
-let menuOpen = false;
+let menuOpen = true;
 menuBtn.addEventListener("click", () => {
     open(menu, menuBtn, menuOpen)
     if (menuOpen){
@@ -42,6 +71,8 @@ menuBtn.addEventListener("click", () => {
     else{
         menuOpen = true;
     }
+    moveImage(menuOpen);
+    resizeDrawing(menuOpen);
 })
 
 // hanzi list up/down menu and formatting the arrow
@@ -93,14 +124,30 @@ function checkRoom(){
     }
 }
 
+// switch to learn mode
 modeLearn.addEventListener("click", () => {
     switchMode(modeLearn, modePractice);
+    pinyinText.textContent = "Click on an area in the image.";
+    hanziText.textContent = "";
+    defText.textContent = "Then, draw the character it shows.";
+    learning = false;
+    tracing.src = "";
+    outlineImage.src = "";
+    accuracyText.textContent = "";
+    formContainer.style.display = "none";
 })
 
-//switch to practice mode and begin new setup
+// switch to practice mode and begin new setup
 modePractice.addEventListener("click", () => {
     switchMode(modePractice, modeLearn);
-    popUp.style.display = "none";
+    pinyinText.textContent = "Questions will appear here.";
+    hanziText.textContent = "";
+    defText.textContent = "Write the answer in the box.";
+    learning = false;
+    tracing.src = "";
+    outlineImage.src = "";
+    accuracyText.textContent = "How many practice questions to answer?";
+    formContainer.style.display = "flex";
 })
 
 const allVocab = new Map
@@ -117,25 +164,51 @@ allVocab.set("cabinet", ["Chú", "橱"])
 
 // when an area is pressed, fill the texts with the correct pinyin, hanzi, and def
 // also, allows popup with canvas to be drawn
+let learning = false;
 itemsList.forEach((item) =>{
     item.addEventListener("click", () =>{
         accuracyText.textContent = "";
         if (currentMode == "Learn"){
             pinyinText.textContent = allVocab.get(item.alt)[0];
             hanziText.textContent = allVocab.get(item.alt)[1];
+
             defText.textContent = item.alt;
             popUp.style.display = "flex";
-            path = "hanziTracing/" + item.alt + ".png";
-            tracing.src = path;
+
+            hanziPath = "hanziTracing/" + item.alt + ".png";
+            tracing.src = hanziPath;
+
+            outlinePath = "imageOutlines/" + item.alt + ".png";
+            outlineImage.src = outlinePath;
+
+            learning = true;
         }
     })
 
-    item.addEventListener("mouseenter", ()=>{
+    item.addEventListener("mouseover", ()=>{
         if (currentMode == "Learn"){
             item.style.cursor = "pointer";
+            if (!learning){
+                
+            }
+            outlinePath = "imageOutlines/" + item.alt + ".png";
+            outlineImage.src = outlinePath;
         }
+
         else{
             item.style.cursor = "default";
+        }
+    })
+
+    item.addEventListener("mouseleave", ()=>{
+        if (currentMode == "Learn"){
+            if (!learning){
+                outlineImage.src = "";
+            }
+            else{
+                outlinePath = "imageOutlines/" + defText.textContent + ".png";
+                outlineImage.src = outlinePath;
+            }
         }
     })
 })
@@ -146,10 +219,10 @@ cmdClear.addEventListener("click", () =>{
 })
 
 // clears accuracy text and closes popup
-popUpCloseBtn.addEventListener("click", ()=>{
-    popUp.style.display = "none";
-    accuracyText.textContent = "";
-})
+// popUpCloseBtn.addEventListener("click", ()=>{
+//     popUp.style.display = "none";
+//     accuracyText.textContent = "";
+// })
 
 // userVocab.set("star", ["Xīng", "星"])
 
@@ -209,3 +282,22 @@ const questions = new Map
 
 questions.set("What is this?", ["Zhè shì shénme?", "这是什么？"])
 questions.set("How do you write this?", ["Zhège zěnme xiě?", "这个怎么写？"])
+
+// gets number of questions from input box
+// sets up the popup for the module
+function startPractice(){
+    questionNum = inputBox.textContent
+    inputBox.textContent = "";
+    accuracyText.textContent = "";
+    formContainer.style.display = "none";
+}
+
+submit.addEventListener("click", ()=>{
+    startPractice();
+})
+
+// sets questions for practice mode
+function makeQuestion(){
+    questionIndex = Math.floor(Math.random()*questions.size)
+    console.log(questionIndex)
+}

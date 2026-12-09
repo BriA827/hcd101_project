@@ -83,6 +83,7 @@ main{
     width: 60vw;
     background-color: var(--pale);
     text-align: center;
+    overflow-y: hidden;
 }
 
 h1{
@@ -123,7 +124,12 @@ hr{
 }
 
 /* computer */
-@media (min-width: 1200px){
+@media (min-width: 1920px){
+
+    body{
+        max-height: 100vh;
+        overflow: hidden;
+    }
 
     .errorMsg{
         display: none;
@@ -135,17 +141,16 @@ hr{
     }
 
     nav{
-        display: none;
+        display: flex;
         flex-direction: column;
         position: absolute;
         left: 0%;
         top: 8%;
-        width: 17vw;
+        width: 16vw;
         height: 100vh;
         padding-left: 1.5%;
         padding-top: 1.5%;
-        z-index: 0;
-        max-height: 88.9vh;
+        z-index: 10;
         overflow-y: scroll;
     }
 
@@ -209,6 +214,11 @@ hr{
     .mainSpeech{
         display: block;
         height: 11vh;
+        margin-right: 1.3%;
+    }
+
+    #imageContainer{
+        margin-right: 1.3%;
     }
 
     .bedroomImg{
@@ -217,53 +227,66 @@ hr{
         /* width: 60vw; */
     }
 
-    .popUp{
-        display: none;
-        flex-direction: column;
-        z-index: 20;
+    #outlineImage{
         position: absolute;
-        padding: 1% 3%;
-        left: 35vw;
-        top: 40vh;
-        width: 30vw;
-        height: 40vh;
+        pointer-events: none;
+    }
+
+    .popUp{
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        right: 0%;
+        top: 8%;
+        width: 17vw;
+        height: 100vh;
+        padding: 0 1%;
+        z-index: 10;
         background-color: var(--blush);
     }
 
     .popUp > .top{
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         justify-content: space-between;
         align-items: center;
         padding-top: 2%;
     }
 
-    #popUpCloseBtn{
+    #explain{
+        display: flex;
+    }
+
+    /* #popUpCloseBtn{
         font-size: 1rem;
         color: var(--pale);
         margin: 0;
         text-align: right;
-    }
-    
+    }*/
+
     .popUp>aside, .learned{
         align-items: center;
     }
 
-    aside>h1{
-        font-size: 7rem;
-        margin: 2.3rem 1rem;
-        padding-top: 10%;
+    .character{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 2rem;
+        min-height: 195px;
     }
 
-    aside>h3{
+    .character>h1{
+        font-size: 7rem;
+        padding: 0;
+        margin: 3rem 0 1.5rem 0;
+    }
+
+    .character>h3{
         color: var(--pale);
         text-transform: capitalize;
         text-align: center;
         font-size: 1.5rem;
-    }
-
-    .bottom>h3{
-        color: var(--pale);
         margin: 0;
     }
 
@@ -273,6 +296,7 @@ hr{
 
     .drawing{
         width: min-content;
+        margin-top: 3rem;
     }
 
     .bottom{
@@ -281,20 +305,44 @@ hr{
         margin-top: 2%;
     }
 
-    .cmdCheck{
-        margin-right: 15%;
+    .commands{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cmd{
+        margin: 1% .5%;
     }
 
     #accuracy{
-        width: 10vw;
+        color: var(--pale);
+        text-align: center;
+        font-size: 1.5rem;
     }
 
     #tracing{
-        width: 250px;
-        height: 250px;
+        width: 300px;
+        height: 300px;
         position: absolute;
         z-index: 30;
         pointer-events: none;
         opacity: 80%;
+    }
+
+    form{
+        display: none;
+        justify-content: space-around;
+    }
+
+    #questionNum{
+        width: 40%;
+        text-align: center;
+        border: 0px;
+    }
+
+    .cmd:hover{
+        cursor: pointer;
     }
 }

@@ -1,3 +1,16 @@
+(12/9/26)
+
+Layout has changed after feedback from two testers.
+Popup is now always on the right side with the drawing board visible.
+Each area has a highlighted border when hovered and selected.
+Learn mode is finished.
+Created the form to get how many questions to ask the user.
+
+Next Steps:
+When practice starts, the top text should change to the questions.
+Questions should be decided randomly based on user's vocab indices.
+Consider how to track already practiced characters.
+
 (12/7/26)
 
 Characters now appear in the learned section after tracing them correctly.
