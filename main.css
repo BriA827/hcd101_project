@@ -191,7 +191,6 @@ hr{
         max-width: 90%;
         flex-wrap: wrap;
         max-height: 50vh;
-        overflow-y: scroll;
     }
 
     .learned{
