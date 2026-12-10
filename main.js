@@ -81,7 +81,7 @@ menuBtn.addEventListener("click", () => {
 })
 
 // hanzi list up/down menu and formatting the arrow
-let hanziOpen = false;
+let hanziOpen = true;
 hanziBtn.addEventListener("click", () => {
     open(hanziList, hanziBtn, hanziOpen)
     if (hanziOpen){
