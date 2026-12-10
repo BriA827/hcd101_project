@@ -16,6 +16,7 @@ const helpCloseBtn = document.querySelector("#helpCloseBtn")
 const helpContainer = document.querySelector("#help")
 const background = document.querySelector("#background")
 
+const itemsList = document.querySelectorAll("area")
 const outlineImage = document.querySelector("#outlineImage")
 const popUp = document.querySelector("#popUp")
 const pinyin = document.querySelector("#pinyinText")
@@ -46,11 +47,11 @@ function open(container, btn, isOpen){
 function moveImage(openBool){
     if (!openBool){
         mainContainer.style.alignItems = "start";
-        mainContainer.style.marginLeft = "3%"
+        mainContainer.style.marginLeft = "3%";
     }
     else{
         mainContainer.style.alignItems = "center";
-        mainContainer.style.marginLeft = "0"
+        mainContainer.style.marginLeft = "0";
     }
 }
 
@@ -132,7 +133,7 @@ let currentRoom = "bedroom"
 function checkRoom(){
     if (currentRoom == "bedroom"){
         if (!title.textContent.includes("卧室")){
-            title.textContent += "卧室"
+            title.textContent += "卧室";
         }
     }
 }
@@ -214,9 +215,6 @@ itemsList.forEach((item) =>{
     item.addEventListener("mouseover", ()=>{
         if (currentMode == "Learn"){
             item.style.cursor = "pointer";
-            if (!learning){
-                
-            }
             setImage(outlineImage, "imageOutlines", item.alt);
         }
 
