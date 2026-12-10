@@ -180,6 +180,11 @@ hr{
         display: none;
     }
 
+    #hanziBtn{
+        rotate: 0deg;
+        padding-top:0;
+    }
+
     #hanziList{
         display: flex;
         margin-top: 1%;
