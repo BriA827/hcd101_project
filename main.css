@@ -60,6 +60,10 @@ nav{
     background-color: var(--blush);
 }
 
+#help, #background{
+    display: none;
+}
+
 main{
     display: flex;
     flex-direction: column;
@@ -168,7 +172,7 @@ hr{
         cursor: default;
     }
 
-    #menuBtn:hover, #hanziBtn:hover, .mode:hover, #popUpCloseBtn:hover{
+    #menuBtn:hover, #hanziBtn:hover, .mode:hover, #popUpCloseBtn:hover, #helpOpenBtn:hover, .cmd:hover, #helpCloseBtn:hover{
         cursor: pointer;
     }
 
@@ -178,7 +182,7 @@ hr{
 
     #hanziList{
         display: none;
-        margin-top: 3%;
+        margin-top: 1%;
         max-width: 90%;
         flex-wrap: wrap;
         max-height: 50vh;
@@ -204,11 +208,75 @@ hr{
     }
 
     #info{
-        font-size: 1rem;
+        font-size: 1.2rem;
     }
 
     #modeLearn{
         text-decoration: underline;
+    }
+
+    #background{
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 15;
+        width: 100vw;
+        height: 100vw;
+        background-color: black;
+        opacity: 75%;
+    }
+
+    #help{
+        display: none;
+        flex-direction: column;
+        align-items: right;
+        position: absolute;
+        right: 15%;
+        top: 12%;
+        width: 70vw;
+        height: 80vh;
+        padding: 0 1%;
+        z-index: 20;
+        background-color: var(--blush);
+        overflow-y: scroll;
+    }
+
+    #help > .top{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 2% 0 1% 0;
+        padding: 0 5%;
+    }
+
+    .top > h1{
+        color: var(--yellow);
+        margin: 3% 0 1.5% 0;
+        text-decoration: underline;
+    }
+
+    a, a:hover, a:visited{
+        color: var(--pale);
+    }
+
+    #helpCloseBtn{
+        font-size: 1.7rem;
+        color: var(--yellow);
+    }
+
+    #help > section{
+        padding: 0 5%;
+        margin: .5% 0;
+    }
+
+    #help > section > h2{
+        color: var(--yellow);
+    }
+
+    #help > section > h3{
+        margin: 1% 0;
+        color: var(--pale);
     }
 
     .mainSpeech{
@@ -235,6 +303,7 @@ hr{
     .popUp{
         display: flex;
         flex-direction: column;
+        align-items: center;
         position: absolute;
         right: 0%;
         top: 8%;
@@ -257,13 +326,6 @@ hr{
         display: flex;
     }
 
-    /* #popUpCloseBtn{
-        font-size: 1rem;
-        color: var(--pale);
-        margin: 0;
-        text-align: right;
-    }*/
-
     .popUp>aside, .learned{
         align-items: center;
     }
@@ -276,7 +338,7 @@ hr{
         min-height: 195px;
     }
 
-    .character>h1{
+    #hanziText{
         font-size: 7rem;
         padding: 0;
         margin: 3rem 0 1.5rem 0;
@@ -296,7 +358,7 @@ hr{
 
     .drawing{
         width: min-content;
-        margin-top: 3rem;
+        margin-top: 2rem;
     }
 
     .bottom{
@@ -342,7 +404,10 @@ hr{
         border: 0px;
     }
 
-    .cmd:hover{
-        cursor: pointer;
+    #nextQuestion{
+        display: none;
+        border: none;
+        font-size: 1rem;
+        text-align: center;
     }
 }

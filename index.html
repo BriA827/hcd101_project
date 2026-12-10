@@ -16,7 +16,7 @@
 
         <i class="fa-solid fa-bars font" id="menuBtn"></i>
         <i class="fa-solid fa-star"></i>
-        <i class="fa-regular fa-circle-question" id="aboutBtn"></i>
+        <i class="fa-regular fa-circle-question" id="helpOpenBtn"></i>
 
     </header>
 
@@ -50,6 +50,33 @@
 
     </nav>
 
+    <div class="font rounded shadow" id="help">
+
+      <div class="top">
+        <h1>Help and Information</h1>
+        <i class="font fa-solid fa-x" id="helpCloseBtn"></i>
+      </div>
+
+      <section>
+        <h2>Information</h2>
+        <h3>This project was originally designed for HCD 101 Intro to Human Centered Design at the University of Maine.</h3>
+        <h3>This module was made to assist in learning the writing structure of Chinese hanzi, not for learning the language. By  having users exposed to characters of different difficulty, they will become more comfortable with stroke order.</h3>
+        <h3>Recommended to use the extension <a href="https://chromewebstore.google.com/detail/zhongwen-chinese-english/kkmlkkjojmombglmlpbpapmhcaljjkde?hl=en&pli=1">"Zhongwen: Chinese-English Dictionary"</a>
+      </section></h3>
+
+       <section>
+        <h2>Learn</h2>
+        <h3>Move your mouse around the image to see what items are selectable. After clicking one, the corresponding pinyin, hanzi, and definition will appear in the right sidebar. A tracing guide will also appear, letting you see the correct stroke order. After writing the character correctly and checking it, it will be added to your list of "Known Hanzi"</h3>
+      </section>
+
+       <section>
+        <h2>Practice</h2>
+        <h3>Enter how many questions you would like to answer. The system will then choose random characters to test you on. Duplicates may appear. Draw the correct hanzi and check it to move onto the next question. There are no penalities, and you are able to look at your list of "Known Hanzi" for help.</h3>
+      </section>
+    </div>
+
+    <div id="background"></div>
+
     <!--includes main speech bubble, image, and drawing section-->
     <main>
 
@@ -80,7 +107,6 @@
     </main>
 
     <aside class="popUp shadow" id="popUp">
-      <!-- <i class="font fa-solid fa-x" id="popUpCloseBtn"></i> -->
       <div class="top">
         <div class="character">
           <h3 class="font" id="pinyinText">Click on an area in the image.</h3>
@@ -102,9 +128,11 @@
       </div>
       <h3 class="font" id="accuracy"></h3>
       <form action="">
-        <input type="text" id="questionNum" class="font rounded shadow">
+        <input type="text" id="questionNum" class="font rounded">
         <div id="submit" class="font cmd">Submit</div>
       </form>
+
+      <button class="font cmd" id="nextQuestion">Next</button>
 
     </aside>
 
@@ -212,13 +240,10 @@
           matchSet2 = matches
         });
         
-        var mode = document.getElementById("title");
-        if (mode.textContent.includes("学")){
-          try{
-            compareAcc(matchSet1, matchSet2)
-          }
-          catch{
-          }
+        try{
+          compareAcc(matchSet1, matchSet2)
+        }
+        catch{
         }
       }
 
@@ -233,36 +258,64 @@
         // }
       // }
 
-      //compares accuracy from both lookups
-      function compareAcc(matches1, matches2){
-        var pinyin = document.getElementById("pinyinText")
-        var character = document.getElementById("hanziText")
-        var accuracyText = document.getElementById("accuracy")
-        
+      // compares accuracy from both lookups
+      function match(matches1, matches2, hanzi){
         var counter = 0;
         var accuracy = 0;
 
         for (var i = 0; i != matches1.length; i++){
-          if (matches1[i]["character"] == character.textContent){
+          if (matches1[i]["character"] == hanzi){
             counter += 1;
+
             if (matches1[i]["score"] > accuracy){
               accuracy = matches1[i]["score"];
             }
           }
-          else if (matches2[i]["character"] == character.textContent){
+
+          else if (matches2[i]["character"] == hanzi){
             counter += 1;
+
             if (matches2[i]["score"] > accuracy){
               accuracy = matches2[i]["score"];
             }
           }
         }
-    
-        if (accuracy >=5){
-          accuracyText.innerText = "Character learned!";
-          $("main.js").ready(createLearned(pinyin.textContent, character.textContent));
+
+        return accuracy
+      }
+
+      //
+      function compareAcc(matches1, matches2){
+        var mode = document.getElementById("title");
+        var accuracyText = document.getElementById("accuracy")
+
+
+        if (mode.textContent.includes("学")){ // if learning mode
+          var pinyin = document.getElementById("pinyinText")
+          var character = document.getElementById("hanziText")
+          accuracy = match(matches1, matches2, character.textContent);
+
+          if (accuracy >=5){
+            accuracyText.innerText = "Character learned!";
+            $("main.js").ready(createLearned(pinyin.textContent, character.textContent));
+          }
+          else{
+            accuracyText.innerText = "Please try again.";
+          }
         }
-        else{
-          accuracyText.innerText = "Please try again.";
+
+        else if (mode.textContent.includes("练")){ // if practice mode
+          answer = seeAnswer();
+          accuracy = match(matches1, matches2, answer);
+
+          if (accuracy >=5){
+            accuracyText.innerText = "Correct Character!";
+            var nextBtn = document.getElementById("nextQuestion");
+            nextBtn.style.display = "block";
+          }
+          else{
+            accuracyText.innerText = "Please try again.";
+          }
         }
       }
 

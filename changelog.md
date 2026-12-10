@@ -1,3 +1,12 @@
+(12/9/26)
+
+Pratice is finished.
+Modified README.
+Added a help tab for information and hints.
+
+Next Steps:
+Think-Aloud Study
+
 (12/8/26)
 
 Layout has changed after feedback from two testers.
