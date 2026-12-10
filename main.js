@@ -259,7 +259,7 @@ function checkUpdateUserVocab(pinyin, hanzi){
 
 // removes default text after user learns a character
 function removeInfoText(){
-    if (userVocab.size() >=1){
+    if (userVocab.size >=1){
         infoText.style.display = "none";
         hanziList.style.margin.top = "0";
     }
@@ -334,7 +334,7 @@ function startPractice(){
 // makes questions for practice mode
 function makeQuestion(number){
 
-    if (number <= userVocab.size()){ //if the number of quesitons is less than or equal to the number of hanzi
+    if (number <= userVocab.size){ //if the number of quesitons is less than or equal to the number of hanzi
         questionList = [];
         for (i=0; i <= number; i++){
         questionIndex = Math.floor(Math.random()*questions.size);
@@ -347,7 +347,7 @@ function makeQuestion(number){
         questionList = [];
         for (i=0; i <= number; i++){
             questionIndex = Math.floor(Math.random()*questions.size);
-            wordIndex = Math.floor(Math.random()*userVocab.size());
+            wordIndex = Math.floor(Math.random()*userVocab.size);
             questionList.push([questionIndex, wordIndex]);
         }
     }

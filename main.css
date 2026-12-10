@@ -353,12 +353,19 @@ hr{
     }
 
     figure{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
         margin: 0;
     }
 
     .drawing{
         width: min-content;
         margin-top: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .bottom{
@@ -391,6 +398,7 @@ hr{
         z-index: 30;
         pointer-events: none;
         opacity: 80%;
+        top: 0;
     }
 
     form{
