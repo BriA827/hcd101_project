@@ -259,7 +259,7 @@ function checkUpdateUserVocab(pinyin, hanzi){
 
 // removes default text after user learns a character
 function removeInfoText(){
-    if (userVocab.size >=1){
+    if (userVocab.size() >=1){
         infoText.style.display = "none";
         hanziList.style.margin.top = "0";
     }
