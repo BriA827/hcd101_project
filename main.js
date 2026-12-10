@@ -347,7 +347,7 @@ function makeQuestion(number){
         questionList = [];
         for (i=0; i <= number; i++){
             questionIndex = Math.floor(Math.random()*questions.size);
-            wordIndex = Math.floor(Math.random()*userVocab.size);
+            wordIndex = Math.floor(Math.random()*userVocab.size());
             questionList.push([questionIndex, wordIndex]);
         }
     }
